@@ -1,0 +1,28 @@
+﻿@model RestoManager_MariamGafsi_InesGardabbou.Models.RestosModel.Proprietaire
+
+@{
+    ViewData["Title"] = "Supprimer Propriétaire";
+}
+
+<h2 class="text-danger">🗑️ Confirmer la suppression</h2>
+
+<div class="alert alert-danger">
+    Voulez-vous vraiment supprimer ce propriétaire ?
+</div>
+
+<dl class="row" style="max-width:400px">
+    <dt class="col-sm-4">Numéro</dt>
+    <dd class="col-sm-8">@Model.Numero</dd>
+    <dt class="col-sm-4">Nom</dt>
+    <dd class="col-sm-8">@Model.Nom</dd>
+    <dt class="col-sm-4">Email</dt>
+    <dd class="col-sm-8">@Model.Email</dd>
+    <dt class="col-sm-4">GSM</dt>
+    <dd class="col-sm-8">@Model.Gsm</dd>
+</dl>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="Numero" />
+    <button type="submit" class="btn btn-danger">Oui, Supprimer</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>

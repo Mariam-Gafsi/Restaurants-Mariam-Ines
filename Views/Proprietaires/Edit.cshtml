@@ -1,0 +1,35 @@
+﻿@model RestoManager_MariamGafsi_InesGardabbou.Models.RestosModel.Proprietaire
+
+@{
+    ViewData["Title"] = "Modifier Propriétaire";
+}
+
+<h2>✏️ Modifier Propriétaire</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Edit">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Numero" />
+
+            <div class="mb-3">
+                <label asp-for="Nom" class="form-label">Nom</label>
+                <input asp-for="Nom" class="form-control" />
+                <span asp-validation-for="Nom" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Email" class="form-label">Email</label>
+                <input asp-for="Email" class="form-control" />
+                <span asp-validation-for="Email" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Gsm" class="form-label">GSM</label>
+                <input asp-for="Gsm" class="form-control" />
+                <span asp-validation-for="Gsm" class="text-danger"></span>
+            </div>
+
+            <button type="submit" class="btn btn-warning">Enregistrer</button>
+            <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+        </form>
+    </div>
+</div>

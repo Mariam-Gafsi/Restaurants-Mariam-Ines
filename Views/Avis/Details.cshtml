@@ -1,0 +1,28 @@
+﻿@model RestoManager_MariamGafsi_InesGardabbou.Models.RestosModel.Avis
+
+@{
+    ViewData["Title"] = "Détails Avis";
+}
+
+<h2>🔎 Détails de l'Avis</h2>
+
+<div class="card" style="max-width:500px">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-5">Code Avis</dt>
+            <dd class="col-sm-7">@Model.CodeAvis</dd>
+            <dt class="col-sm-5">Nom Personne</dt>
+            <dd class="col-sm-7">@Model.NomPersonne</dd>
+            <dt class="col-sm-5">Note</dt>
+            <dd class="col-sm-7">@Model.Note / 5</dd>
+            <dt class="col-sm-5">Commentaire</dt>
+            <dd class="col-sm-7">@Model.Commentaire</dd>
+            <dt class="col-sm-5">Restaurant</dt>
+            <dd class="col-sm-7">@Model.LeResto?.NomResto</dd>
+        </dl>
+    </div>
+</div>
+
+<a asp-action="Edit" asp-route-id="@Model.CodeAvis"
+   class="btn btn-warning mt-2">Modifier</a>
+<a asp-action="Index" class="btn btn-secondary mt-2">Retour</a>

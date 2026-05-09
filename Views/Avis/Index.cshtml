@@ -1,0 +1,52 @@
+﻿@model IEnumerable<RestoManager_MariamGafsi_InesGardabbou.Models.RestosModel.Avis>
+
+@{
+    ViewData["Title"] = "Liste des Avis";
+}
+
+<h2>⭐ Liste des Avis</h2>
+<p>
+    <a asp-action="Create" class="btn btn-success">+ Nouvel Avis</a>
+    <a asp-action="AvisParRestaurant" class="btn btn-info">
+        Avis par Restaurant (Navigation)
+    </a>
+    <a asp-action="AvisParCode" class="btn btn-primary">
+        Avis par Code (LINQ)
+    </a>
+    <a asp-action="RestaurantsBonneNote" class="btn btn-warning">
+        Restaurants ≥ 3.5 (LINQ)
+    </a>
+</p>
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Code</th>
+            <th>Personne</th>
+            <th>Note</th>
+            <th>Commentaire</th>
+            <th>Restaurant</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.CodeAvis</td>
+                <td>@item.NomPersonne</td>
+                <td>@item.Note / 5</td>
+                <td>@item.Commentaire</td>
+                <td>@item.LeResto?.NomResto</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.CodeAvis"
+                       class="btn btn-info btn-sm">Détails</a>
+                    <a asp-action="Edit" asp-route-id="@item.CodeAvis"
+                       class="btn btn-warning btn-sm">Modifier</a>
+                    <a asp-action="Delete" asp-route-id="@item.CodeAvis"
+                       class="btn btn-danger btn-sm">Supprimer</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

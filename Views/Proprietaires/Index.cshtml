@@ -1,0 +1,46 @@
+﻿@model IEnumerable<RestoManager_MariamGafsi_InesGardabbou.Models.RestosModel.Proprietaire>
+
+@{
+    ViewData["Title"] = "Liste des Propriétaires";
+}
+
+<h2>👤 Liste des Propriétaires</h2>
+<p>
+    <a asp-action="Create" class="btn btn-success">+ Nouveau Propriétaire</a>
+</p>
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Numéro</th>
+            <th>Nom</th>
+            <th>Email</th>
+            <th>GSM</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Numero</td>
+                <td>@item.Nom</td>
+                <td>@item.Email</td>
+                <td>@item.Gsm</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Numero"
+                       class="btn btn-info btn-sm">Détails</a>
+                    <a asp-action="Edit" asp-route-id="@item.Numero"
+                       class="btn btn-warning btn-sm">Modifier</a>
+                    <a asp-action="Delete" asp-route-id="@item.Numero"
+                       class="btn btn-danger btn-sm">Supprimer</a>
+                    <!-- 🔗 Voir les restaurants de ce propriétaire -->
+                    <a asp-controller="Restaurants"
+                       asp-action="ParProprietaire"
+                       asp-route-id="@item.Numero"
+                       class="btn btn-primary btn-sm">🍽️ Ses Restos</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

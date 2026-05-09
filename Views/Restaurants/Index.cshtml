@@ -1,0 +1,55 @@
+﻿@model IEnumerable<RestoManager_MariamGafsi_InesGardabbou.Models.RestosModel.Restaurant>
+
+@{
+    ViewData["Title"] = "Liste des Restaurants";
+}
+
+<h2>🍽️ Liste des Restaurants</h2>
+<p>
+    <a asp-action="Create" class="btn btn-success">+ Nouveau Restaurant</a>
+</p>
+
+<table class="table table-striped table-hover">
+    <thead class="table-dark">
+        <tr>
+            <th>Code</th>
+            <th>Nom</th>
+            <th>Spécialité</th>
+            <th>Ville</th>
+            <th>Tél</th>
+            <th>Propriétaire</th>
+            <th>Actions</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.CodeResto</td>
+                <td>@item.NomResto</td>
+                <td>@item.Specialite</td>
+                <td>@item.Ville</td>
+                <td>@item.Tel</td>
+                <td>@item.LeProprio?.Nom</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.CodeResto"
+                       class="btn btn-info btn-sm">Détails</a>
+                    <a asp-action="Edit" asp-route-id="@item.CodeResto"
+                       class="btn btn-warning btn-sm">Modifier</a>
+                    <a asp-action="Delete" asp-route-id="@item.CodeResto"
+                       class="btn btn-danger btn-sm">Supprimer</a>
+                    <!-- 🔗 Ajouter un avis pour ce resto -->
+                    <a asp-controller="Avis"
+                       asp-action="Create"
+                       asp-route-numResto="@item.CodeResto"
+                       class="btn btn-success btn-sm">+ Avis</a>
+                    <!-- 🔗 Voir les avis de ce resto -->
+                    <a asp-controller="Avis"
+                       asp-action="AvisParCode"
+                       asp-route-code="@item.CodeResto"
+                       class="btn btn-primary btn-sm">⭐ Avis</a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>

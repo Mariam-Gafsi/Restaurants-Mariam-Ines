@@ -1,0 +1,50 @@
+﻿@model IEnumerable<RestoManager_MariamGafsi_InesGardabbou.Models.RestosModel.Restaurant>
+
+@{
+    ViewData["Title"] = "Restaurants du Propriétaire";
+}
+
+<h2>🍽️ Restaurants de : <strong>@ViewData["NomProprietaire"]</strong></h2>
+
+<a asp-controller="Proprietaires" asp-action="Index"
+   class="btn btn-secondary mb-3">← Retour aux Propriétaires</a>
+
+@if (Model.Any())
+{
+    <table class="table table-striped">
+        <thead class="table-dark">
+            <tr>
+                <th>Code</th>
+                <th>Nom</th>
+                <th>Spécialité</th>
+                <th>Ville</th>
+                <th>Tél</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.CodeResto</td>
+                    <td>@item.NomResto</td>
+                    <td>@item.Specialite</td>
+                    <td>@item.Ville</td>
+                    <td>@item.Tel</td>
+                    <td>
+                        <a asp-action="Details" asp-route-id="@item.CodeResto"
+                           class="btn btn-info btn-sm">Détails</a>
+                        <a asp-controller="Avis"
+                           asp-action="AvisParCode"
+                           asp-route-code="@item.CodeResto"
+                           class="btn btn-primary btn-sm">⭐ Avis</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">Ce propriétaire n'a aucun restaurant.</div>
+}

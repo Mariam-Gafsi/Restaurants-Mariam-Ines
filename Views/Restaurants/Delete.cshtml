@@ -1,0 +1,28 @@
+﻿@model RestoManager_MariamGafsi_InesGardabbou.Models.RestosModel.Restaurant
+
+@{
+    ViewData["Title"] = "Supprimer Restaurant";
+}
+
+<h2 class="text-danger">🗑️ Confirmer la suppression</h2>
+
+<div class="alert alert-danger">
+    Voulez-vous vraiment supprimer ce restaurant ?
+</div>
+
+<dl class="row" style="max-width:400px">
+    <dt class="col-sm-5">Code</dt>
+    <dd class="col-sm-7">@Model.CodeResto</dd>
+    <dt class="col-sm-5">Nom</dt>
+    <dd class="col-sm-7">@Model.NomResto</dd>
+    <dt class="col-sm-5">Ville</dt>
+    <dd class="col-sm-7">@Model.Ville</dd>
+    <dt class="col-sm-5">Propriétaire</dt>
+    <dd class="col-sm-7">@Model.LeProprio?.Nom</dd>
+</dl>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="CodeResto" />
+    <button type="submit" class="btn btn-danger">Oui, Supprimer</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>

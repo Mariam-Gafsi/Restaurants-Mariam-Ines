@@ -1,0 +1,41 @@
+﻿@model RestoManager_MariamGafsi_InesGardabbou.Models.RestosModel.Avis
+
+@{
+    ViewData["Title"] = "Nouvel Avis";
+}
+
+<h2>➕ Nouvel Avis</h2>
+
+<div class="row">
+    <div class="col-md-6">
+        <form asp-action="Create">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+            
+            <div class="mb-3">
+                <label asp-for="NomPersonne" class="form-label">Nom Personne</label>
+                <input asp-for="NomPersonne" class="form-control" />
+            </div>
+            <div class="mb-3">
+                <label asp-for="Note" class="form-label">Note (1 à 5)</label>
+                <input asp-for="Note" class="form-control" type="number"
+                       min="1" max="5" />
+                <span asp-validation-for="Note" class="text-danger"></span>
+            </div>
+            <div class="mb-3">
+                <label asp-for="Commentaire" class="form-label">Commentaire</label>
+                <textarea asp-for="Commentaire" class="form-control" rows="3"></textarea>
+            </div>
+            <div class="mb-3">
+                <label asp-for="NumResto" class="form-label">Restaurant</label>
+                <select asp-for="NumResto" class="form-select"
+                        asp-items="ViewBag.NumResto">
+                    <option value="">-- Choisir --</option>
+                </select>
+            </div>
+
+            <button type="submit" class="btn btn-primary">Créer</button>
+            <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+        </form>
+    </div>
+</div>

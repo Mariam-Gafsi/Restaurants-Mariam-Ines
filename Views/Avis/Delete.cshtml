@@ -1,0 +1,26 @@
+﻿@model RestoManager_MariamGafsi_InesGardabbou.Models.RestosModel.Avis
+
+@{
+    ViewData["Title"] = "Supprimer Avis";
+}
+
+<h2 class="text-danger">🗑️ Confirmer la suppression</h2>
+
+<div class="alert alert-danger">Voulez-vous vraiment supprimer cet avis ?</div>
+
+<dl class="row" style="max-width:400px">
+    <dt class="col-sm-5">Code Avis</dt>
+    <dd class="col-sm-7">@Model.CodeAvis</dd>
+    <dt class="col-sm-5">Nom Personne</dt>
+    <dd class="col-sm-7">@Model.NomPersonne</dd>
+    <dt class="col-sm-5">Note</dt>
+    <dd class="col-sm-7">@Model.Note / 5</dd>
+    <dt class="col-sm-5">Restaurant</dt>
+    <dd class="col-sm-7">@Model.LeResto?.NomResto</dd>
+</dl>
+
+<form asp-action="Delete">
+    <input type="hidden" asp-for="CodeAvis" />
+    <button type="submit" class="btn btn-danger">Oui, Supprimer</button>
+    <a asp-action="Index" class="btn btn-secondary">Annuler</a>
+</form>

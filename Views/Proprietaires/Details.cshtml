@@ -1,0 +1,66 @@
+﻿@model RestoManager_MariamGafsi_InesGardabbou.Models.RestosModel.Proprietaire
+
+@{
+    ViewData["Title"] = "Détails Propriétaire";
+}
+
+<h2>🔎 Détails du Propriétaire</h2>
+
+<div class="card mb-3" style="max-width:500px">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-4">Numéro</dt>
+            <dd class="col-sm-8">@Model.Numero</dd>
+            <dt class="col-sm-4">Nom</dt>
+            <dd class="col-sm-8">@Model.Nom</dd>
+            <dt class="col-sm-4">Email</dt>
+            <dd class="col-sm-8">@Model.Email</dd>
+            <dt class="col-sm-4">GSM</dt>
+            <dd class="col-sm-8">@Model.Gsm</dd>
+        </dl>
+    </div>
+</div>
+
+<!-- 🔗 Restaurants possédés par ce propriétaire -->
+<h4>🍽️ Restaurants possédés</h4>
+@if (Model.LesRestos != null && Model.LesRestos.Any())
+{
+    <table class="table table-sm table-bordered">
+        <thead class="table-secondary">
+            <tr>
+                <th>Code</th>
+                <th>Nom</th>
+                <th>Spécialité</th>
+                <th>Ville</th>
+                <th>Tél</th>
+                <th>Actions</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var resto in Model.LesRestos)
+            {
+                <tr>
+                    <td>@resto.CodeResto</td>
+                    <td>@resto.NomResto</td>
+                    <td>@resto.Specialite</td>
+                    <td>@resto.Ville</td>
+                    <td>@resto.Tel</td>
+                    <td>
+                        <a asp-controller="Restaurants"
+                           asp-action="Details"
+                           asp-route-id="@resto.CodeResto"
+                           class="btn btn-info btn-sm">Détails</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+else
+{
+    <div class="alert alert-info">Ce propriétaire n'a aucun restaurant.</div>
+}
+
+<a asp-action="Edit" asp-route-id="@Model.Numero"
+   class="btn btn-warning mt-2">Modifier</a>
+<a asp-action="Index" class="btn btn-secondary mt-2">Retour</a>
